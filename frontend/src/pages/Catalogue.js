@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import axios from "axios";
 import { Search, SlidersHorizontal, X } from "lucide-react";
 import MovieCard from "../components/MovieCard";
@@ -21,11 +21,14 @@ function Catalogue() {
   // Récupérer le token de l'utilisateur connecté
   const token = localStorage.getItem("token");
 
-  const authConfig = {
-    headers: {
-      Authorization: `Bearer ${token}`,
-    },
-  };
+  const authConfig = useMemo(
+    () => ({
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    }),
+    [token],
+  );
 
   // Charger les genres
   useEffect(() => {
@@ -83,7 +86,7 @@ function Catalogue() {
       .catch((error) => {
         console.error("Erreur chargement favoris :", error);
       });
-  }, [token]);
+  }, [token, authConfig]);
 
   // Ajouter ou retirer un favori dans MongoDB
   async function handleToggleFavorite(movieId) {

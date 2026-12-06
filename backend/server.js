@@ -12,6 +12,9 @@ const favoriteRoutes = require("./routes/favoriteRoutes");
 
 const app = express();
 
+// Configuration du port
+const PORT = process.env.PORT || 5000;
+
 // Middlewares
 app.use(cors());
 app.use(express.json());
@@ -37,8 +40,8 @@ mongoose
   .then(() => {
     console.log("MongoDB connecté avec succès !");
 
-    app.listen(process.env.PORT, () => {
-      console.log(`Serveur démarré sur http://localhost:${process.env.PORT}`);
+    app.listen(PORT, "0.0.0.0", () => {
+      console.log(`Serveur démarré sur le port ${PORT}`);
     });
   })
   .catch((error) => {

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import axios from "axios";
 import { Heart, Film, LoaderCircle, X, AlertTriangle } from "lucide-react";
 
@@ -11,11 +11,14 @@ function Favorites() {
 
   const token = localStorage.getItem("token");
 
-  const authConfig = {
-    headers: {
-      Authorization: `Bearer ${token}`,
-    },
-  };
+  const authConfig = useMemo(
+    () => ({
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    }),
+    [token]
+  );
 
   // Charger les films favoris
   useEffect(() => {
@@ -26,7 +29,10 @@ function Favorites() {
         setLoading(true);
         setError("");
 
-        const favoritesResponse = await axios.get("/api/favorites", authConfig);
+        const favoritesResponse = await axios.get(
+          "/api/favorites",
+          authConfig
+        );
 
         const favoriteIds = favoritesResponse.data.favorites || [];
 
@@ -36,7 +42,9 @@ function Favorites() {
         }
 
         const results = await Promise.allSettled(
-          favoriteIds.map((movieId) => axios.get(`/api/movies/${movieId}`)),
+          favoriteIds.map((movieId) =>
+            axios.get(`/api/movies/${movieId}`)
+          )
         );
 
         const favoriteMovies = results
@@ -51,7 +59,9 @@ function Favorites() {
         console.error("Erreur chargement favoris :", err);
 
         if (!cancelled) {
-          setError("Impossible de charger tes favoris. Vérifie ta connexion.");
+          setError(
+            "Impossible de charger tes favoris. Vérifie ta connexion."
+          );
         }
       } finally {
         if (!cancelled) {
@@ -65,7 +75,7 @@ function Favorites() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [authConfig]);
 
   // Ouvrir la confirmation
   function askRemoveFavorite(movie) {
@@ -90,7 +100,7 @@ function Favorites() {
       await axios.delete(`/api/favorites/${movieId}`, authConfig);
 
       setMovies((previous) =>
-        previous.filter((movie) => movie.movieId !== movieId),
+        previous.filter((movie) => movie.movieId !== movieId)
       );
 
       setSelectedMovie(null);
@@ -99,7 +109,7 @@ function Favorites() {
 
       alert(
         err.response?.data?.message ||
-          "Impossible de retirer ce film des favoris.",
+          "Impossible de retirer ce film des favoris."
       );
     } finally {
       setRemoving(null);

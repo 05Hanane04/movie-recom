@@ -1,0 +1,1 @@
+{"indexes":[{"v":{"$numberInt":"2"},"key":{"_id":{"$numberInt":"1"}},"name":"_id_"},{"v":{"$numberInt":"2"},"key":{"movieId":{"$numberInt":"1"}},"name":"movieId_1","unique":true}],"uuid":"c814a61d1be448ab87f03c11dca3c2c4","collectionName":"movies","type":"collection"}
