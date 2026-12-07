@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { API_URL } from "../utils/api";
 
 import {
   ShieldCheck,
@@ -15,8 +16,6 @@ import {
   ChevronRight,
   LoaderCircle,
 } from "lucide-react";
-
-const API_URL = process.env.REACT_APP_API_URL || "http://localhost:5000";
 
 function AdminDashboard() {
   const navigate = useNavigate();
