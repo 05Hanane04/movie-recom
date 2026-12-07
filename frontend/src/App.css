@@ -3241,3 +3241,305 @@ input::-ms-clear {
     flex-direction: column;
   }
 }
+
+
+/* ==========================================
+   STATISTICS PAGE
+========================================== */
+
+.statistics-page {
+  color: #F6F5FF;
+  padding: 30px;
+  width: 100%;
+  min-height: 100%;
+  box-sizing: border-box;
+}
+
+/* PAGE HEADER */
+
+.statistics-page .statistics-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.statistics-page .statistics-eyebrow {
+  color: #88F9C0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.statistics-page .statistics-header h1 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 30px;
+  margin: 8px 0;
+}
+
+.statistics-page .statistics-header p,
+.statistics-page .panel-heading p {
+  color: #9999B1;
+  font-size: 13px;
+  margin: 0;
+}
+
+/* MAIN STATISTICS CARDS */
+
+.statistics-page .statistics-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.statistics-page .stat-card {
+  background: #111122;
+  border: 1px solid #292941;
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.statistics-page .stat-card:hover {
+  transform: translateY(-3px);
+  border-color: #6331FB;
+}
+
+.statistics-page .stat-card span {
+  display: block;
+  color: #9999B1;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.statistics-page .stat-card h2 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 30px;
+  font-weight: 700;
+  color: #F6F5FF;
+  margin: 0 0 6px;
+}
+
+.statistics-page .stat-card small {
+  color: #77778F;
+  font-size: 11px;
+}
+
+/* STATISTICS CONTENT */
+
+.statistics-page .statistics-content {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.statistics-page .statistics-panel {
+  background: #111122;
+  border: 1px solid #292941;
+  border-radius: 16px;
+  padding: 24px;
+  min-width: 0;
+}
+
+.statistics-page .panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+.statistics-page .panel-heading h2 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: #F6F5FF;
+  margin: 0 0 7px;
+}
+
+/* POPULAR GENRES */
+
+.statistics-page .genres-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.statistics-page .genre-item {
+  width: 100%;
+}
+
+.statistics-page .genre-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+
+.statistics-page .genre-info span:first-child {
+  color: #F6F5FF;
+  font-weight: 500;
+}
+
+.statistics-page .genre-info span:last-child {
+  color: #9999B1;
+  font-size: 12px;
+}
+
+.statistics-page .genre-progress {
+  width: 100%;
+  height: 8px;
+  background: #292941;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.statistics-page .genre-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #6331FB, #88F9C0);
+  border-radius: 20px;
+  transition: width 0.5s ease;
+}
+
+/* TOP RATED MOVIES */
+
+.statistics-page .top-movies-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.statistics-page .top-movie-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  border: 1px solid #292941;
+  background: #151529;
+  border-radius: 12px;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.statistics-page .top-movie-item:hover {
+  background: #1A1933;
+  border-color: #6331FB;
+}
+
+.statistics-page .movie-rank {
+  color: #88F9C0;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  min-width: 32px;
+}
+
+.statistics-page .movie-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.statistics-page .movie-info h3 {
+  color: #F6F5FF;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 0 0 6px;
+  overflow-wrap: anywhere;
+}
+
+.statistics-page .movie-info p {
+  color: #9999B1;
+  font-size: 11px;
+  margin: 0 0 6px;
+}
+
+.statistics-page .movie-info small {
+  color: #77778F;
+  font-size: 10px;
+}
+
+.statistics-page .movie-rating {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.statistics-page .movie-rating strong {
+  color: #88F9C0;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.statistics-page .movie-rating small {
+  color: #9999B1;
+  font-size: 10px;
+}
+
+/* LOADING / EMPTY / ERROR */
+
+.statistics-page .statistics-empty,
+.statistics-page .statistics-message {
+  color: #9999B1;
+  text-align: center;
+  padding: 30px 10px;
+  font-size: 13px;
+}
+
+.statistics-page .statistics-error {
+  color: #FF7777;
+  background: rgba(255, 80, 80, 0.08);
+  border: 1px solid rgba(255, 80, 80, 0.2);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1000px) {
+  .statistics-page .statistics-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .statistics-page .statistics-content {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .statistics-page {
+    padding: 18px;
+  }
+
+  .statistics-page .statistics-header h1 {
+    font-size: 24px;
+  }
+
+  .statistics-page .statistics-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .statistics-page .stat-card {
+    padding: 20px;
+  }
+
+  .statistics-page .statistics-panel {
+    padding: 18px;
+  }
+
+  .statistics-page .top-movie-item {
+    gap: 9px;
+    padding: 11px;
+  }
+
+  .statistics-page .movie-rank {
+    min-width: 25px;
+  }
+}
+

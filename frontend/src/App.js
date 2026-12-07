@@ -17,7 +17,7 @@ import Catalogue from "./pages/Catalogue";
 import Favorites from "./pages/Favorites";
 import MyRatings from "./pages/MyRatings";
 import Recommendations from "./pages/Recommendations";
-
+import Statistics from "./pages/Statistics";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import AdminDashboard from "./pages/AdminDashboard";
@@ -168,7 +168,7 @@ function MainLayout() {
           <Route path="/recommendations" element={<Recommendations />} />
 
           <Route path="/ratings" element={<MyRatings />} />
-
+          <Route path="/statistics" element={<Statistics />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>

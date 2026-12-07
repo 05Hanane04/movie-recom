@@ -9,7 +9,7 @@ const ratingRoutes = require("./routes/ratingRoutes");
 const authRoutes = require("./routes/authRoutes");
 const recommendationRoutes = require("./routes/recommendationRoutes");
 const favoriteRoutes = require("./routes/favoriteRoutes");
-
+const statisticsRoutes = require("./routes/statisticsRoutes");
 const app = express();
 
 // Configuration du port
@@ -33,7 +33,7 @@ app.use("/api/ratings", ratingRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/recommendations", recommendationRoutes);
 app.use("/api/favorites", favoriteRoutes);
-
+app.use("/api/statistics", statisticsRoutes);
 // Connexion MongoDB
 mongoose
   .connect(process.env.MONGO_URI)

@@ -1,5 +1,5 @@
 import { NavLink } from "react-router-dom";
-import { Film, LayoutDashboard, Sparkles, Star, Heart } from "lucide-react";
+import { Film, LayoutDashboard, Sparkles, Star, Heart,ChartNoAxesCombined } from "lucide-react";
 
 function Sidebar() {
   const links = [
@@ -8,6 +8,7 @@ function Sidebar() {
     { to: "/favorites", label: "Favorites", icon: Heart },
     { to: "/recommendations", label: "Recommendations", icon: Sparkles },
     { to: "/ratings", label: "My ratings", icon: Star },
+    { to: "/statistics", label: "Statistics", icon: ChartNoAxesCombined }
   ];
 
   return (
