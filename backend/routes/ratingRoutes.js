@@ -25,6 +25,92 @@ router.get("/users", async (req, res) => {
   }
 });
 
+// GET /api/ratings/user/:userId/movies
+// Récupérer tous les films avec la note de l'utilisateur sélectionné
+router.get("/user/:userId/movies", async (req, res) => {
+  try {
+    const userId = Number(req.params.userId);
+
+    if (!Number.isInteger(userId) || userId <= 0) {
+      return res.status(400).json({
+        success: false,
+        message: "Identifiant utilisateur invalide",
+      });
+    }
+
+    const page = Math.max(1, Number(req.query.page) || 1);
+    const limit = Math.min(100, Math.max(1, Number(req.query.limit) || 20));
+    const skip = (page - 1) * limit;
+
+    const filter = {};
+
+    if (req.query.search) {
+      const search = String(req.query.search).trim();
+
+      filter.title = {
+        $regex: search.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"),
+        $options: "i",
+      };
+    }
+
+    const [movies, total] = await Promise.all([
+      Movie.aggregate([
+        { $match: filter },
+        { $sort: { title: 1 } },
+        { $skip: skip },
+        { $limit: limit },
+        {
+          $lookup: {
+            from: "ratings",
+            let: { movieId: "$movieId" },
+            pipeline: [
+              {
+                $match: {
+                  $expr: {
+                    $and: [
+                      { $eq: ["$movieId", "$$movieId"] },
+                      { $eq: ["$userId", userId] },
+                    ],
+                  },
+                },
+              },
+            ],
+            as: "userRatings",
+          },
+        },
+        {
+          $addFields: {
+            userRating: {
+              $ifNull: [
+                { $arrayElemAt: ["$userRatings.rating", 0] },
+                null,
+              ],
+            },
+          },
+        },
+        { $project: { userRatings: 0 } },
+      ]),
+
+      Movie.countDocuments(filter),
+    ]);
+
+    res.json({
+      success: true,
+      total,
+      page,
+      limit,
+      totalPages: Math.ceil(total / limit),
+      movies,
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+});
+
+
 // GET /api/ratings/user/:userId
 // Récupérer les évaluations avec les informations des films
 router.get("/user/:userId", async (req, res) => {
